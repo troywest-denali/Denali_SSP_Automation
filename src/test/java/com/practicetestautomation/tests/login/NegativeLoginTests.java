@@ -18,7 +18,7 @@ public class NegativeLoginTests {
 
         // Type username incorrectUser into Username field
         WebElement userNameField = driver.findElement(By.id("username"));
-        userNameField.sendKeys("student_incorrect_name"); 
+        userNameField.sendKeys("student_incorrect_name");
 
         // Type password Password123 into Password field
         // Push Submit button
