@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.safari.SafariDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -17,7 +18,7 @@ public class PositiveLoginTests {
     public void testLoginFunctionality() {
         // *** REQUIREMENTS ***
         // Open page
-        WebDriver driver = new ChromeDriver();
+        ChromeDriver driver = new ChromeDriver();
         driver.get("https://practicetestautomation.com/practice-test-login/");
 
         // Type username student into Username field
@@ -31,6 +32,7 @@ public class PositiveLoginTests {
 
         // Push Submit button
         WebElement submitButton = driver.findElement(By.id("submit"));
+        sleepTime(1000);
         submitButton.click();
         sleepTime(2000);
 
