@@ -3,14 +3,22 @@
 <suite name="Full Regression Suite" verbose="1">
     <test name="Positive Login Tests">
         <classes>
-            <class name="com.practicetestautomation.tests.login.PositiveLoginTests"/>
+            <class name="com.practicetestautomation.tests.login.LoginTests">
+                <methods>
+                    <include name="testLoginFunctionality"></include>
+                </methods>
+            </class>
         </classes>
     </test>
 
     <test name="Negative Login tests">
+        <groups>
+            <run>
+                <exclude name="positive"></exclude>
+            </run>
+        </groups>
         <classes>
-            <class name="com.practicetestautomation.tests.login.NegativeLoginTests"/>
-            <!--<class name="test.sample.ParameterTest"/> -->
+            <class name="com.practicetestautomation.tests.login.LoginTests"/>
         </classes>
     </test>
 </suite>

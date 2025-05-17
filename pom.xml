@@ -24,7 +24,8 @@
                 <version>3.5.3</version>
                 <configuration>
                     <suiteXmlFiles>
-                        <suiteXmlFile>src/test/resources/TestSuites/${suiteXmlFile}}</suiteXmlFile>
+                        <suiteXmlFile>src/test/resources/TestSuites/${suiteXmlFile}</suiteXmlFile>
+                        <!-- <suiteXmlFile>src/test/resources/TestSuites/FullRegressionSuite.xml</suiteXmlFile> -->
                         <!-- see properties above -->
                     </suiteXmlFiles>
                 </configuration>
