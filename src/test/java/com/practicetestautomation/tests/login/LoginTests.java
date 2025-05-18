@@ -14,6 +14,8 @@ public class LoginTests {
     @Test(groups = {"positive", "regression", "smoke"})
     // test method goes here
     public void testLoginFunctionality() {
+
+        System.out.println("Positive Login Test Started ");
         // *** REQUIREMENTS ***
         // Open page
         ChromeDriver driver = new ChromeDriver();
@@ -57,7 +59,7 @@ public class LoginTests {
     @Parameters({"username", "password", "expectedErrorMessage"})
     @Test(groups = {"negative", "regression"})
     public void negativeLoginTest(String username, String password, String expectedErrorMessage) {
-        System.out.println("Incorrect User Name Test Started");
+        System.out.println("UDEMY ***** Incorrect Login Test Started " + username + " " + password);
         // Open page
         ChromeDriver driver = new ChromeDriver();
         driver.get("https://practicetestautomation.com/practice-test-login/");

@@ -2,7 +2,9 @@
 
 <!-- *** UDEMY TESTS *** -->
 <suite name="Full Regression Suite" verbose="1">
-    <test name="Positive Login Tests">
+
+
+    <test name="Positive Login Tests UDEMY">
         <classes>
             <class name="com.practicetestautomation.tests.login.LoginTests">
                 <methods>
@@ -13,8 +15,8 @@
     </test>
 
 
-    <test name="Incorrect Username Test">
-        <parameter name="username" value="usernameFAIL"> </parameter>
+    <test name="Incorrect Username Test UDEMY">
+        <parameter name="username" value="usernameUDEMY"> </parameter>
         <parameter name="password" value="Password123"> </parameter>
         <parameter name="expectedErrorMessage" value="Your username is invalid!"> </parameter>
 
@@ -28,9 +30,9 @@
     </test>
 
 
-    <test name="Incorrect Password Test">
+    <test name="Incorrect Password Test UDEMY">
         <parameter name="username" value="student"> </parameter>
-        <parameter name="password" value="Password123FAIL"> </parameter>
+        <parameter name="password" value="Password123UDEMY"> </parameter>
         <parameter name="expectedErrorMessage" value="Your password is invalid!"> </parameter>
         <classes>
             <class name="com.practicetestautomation.tests.login.LoginTests">
@@ -42,40 +44,40 @@
     </test>
 
 <!-- ************ DENALI TESTS ************ -->
-    <test name="Positive Login Tests">
+<!--    <test name="NEGATIVE Login Tests *** DENALI">
         <classes>
             <class name="com.practicetestautomation.tests.login.DenaliTests">
                 <methods>
-                    <include name="testLoginFunctionality"></include>
+                    <include name="testDenaliFeatures"></include>
                 </methods>
             </class>
         </classes>
     </test>
+THIS SHOULD BE FOR POSITIVE LOGIN TEST -->
 
-
-    <test name="Incorrect Username Test">
-        <parameter name="username" value="usernameFAIL"> </parameter>
+    <test name="Incorrect Username Test *** DENALI">
+        <parameter name="username" value="usernameDENALI"> </parameter>
         <parameter name="password" value="Password123"> </parameter>
         <parameter name="expectedErrorMessage" value="Your username is invalid!"> </parameter>
 
         <classes>
             <class name="com.practicetestautomation.tests.login.DenaliTests">
                 <methods>
-                    <include name="negativeLoginTest"></include>
+                    <include name="negativeDenaliLoginTests"></include>
                 </methods>
             </class>
         </classes>
     </test>
 
 
-    <test name="Incorrect Password Test">
+    <test name="Incorrect Password Test *** DENALI">
         <parameter name="username" value="student"> </parameter>
-        <parameter name="password" value="Password123FAIL"> </parameter>
+        <parameter name="password" value="Password123DENALI"> </parameter>
         <parameter name="expectedErrorMessage" value="Your password is invalid!"> </parameter>
         <classes>
             <class name="com.practicetestautomation.tests.login.DenaliTests">
                 <methods>
-                    <include name="negativeLoginTest"></include>
+                    <include name="negativeDenaliLoginTests"></include>
                 </methods>
             </class>
         </classes>
