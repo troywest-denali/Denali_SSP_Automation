@@ -10,6 +10,7 @@
         </groups>
         <classes>
             <class name="com.practicetestautomation.tests.login.LoginTests"/>
+            <class name="com.practicetestautomation.tests.login.DenaliTests"/>
         </classes>
     </test>
 </suite>
