@@ -18,6 +18,8 @@ public class LoginTests {
     @BeforeMethod
     public void setUp() {
         driver = new ChromeDriver();
+        // Open page
+        driver.get("https://practicetestautomation.com/practice-test-login/");
     }
 
     @AfterMethod
@@ -32,9 +34,6 @@ public class LoginTests {
     public void positiveLoginTests() {
 
         System.out.println("Positive Login Test Started ");
-
-        // Open page
-        driver.get("https://practicetestautomation.com/practice-test-login/");
 
         // Type username student into Username field
         WebElement usernameInput = driver.findElement(By.id("username"));
@@ -68,13 +67,12 @@ public class LoginTests {
         Assert.assertTrue(logoutButton.isDisplayed());
     }
 
+
     @Parameters({"username", "password", "expectedErrorMessage"})
     @Test(groups = {"negative", "regression"})
     public void negativeLoginTests(String username, String password, String expectedErrorMessage) {
+
         System.out.println("UDEMY ***** Incorrect Login Test Started " + username + " " + password);
-        // Open page
-        ChromeDriver driver = new ChromeDriver();
-        driver.get("https://practicetestautomation.com/practice-test-login/");
 
         // Type username incorrectUser into Username field
         WebElement userNameField = driver.findElement(By.id("username"));
@@ -109,8 +107,6 @@ public class LoginTests {
         //Assert.assertTrue(pageSource.contains(expectedMessage));
 
         sleepTime(1000);
-
-        driver.quit();
     }
 
 

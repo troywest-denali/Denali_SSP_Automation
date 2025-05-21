@@ -16,6 +16,8 @@ public class DenaliTests {
     @BeforeMethod
     public void setUp(){
         driver = new ChromeDriver();
+        // Open page
+        driver.get("https://practicetestautomation.com/practice-test-login/");
     }
     @AfterMethod
     public void tearDown(){
@@ -30,9 +32,6 @@ public class DenaliTests {
     public void negativeDenaliLoginTests(String username, String password, String expectedErrorMessage) {
 
         System.out.println("DENALI *** Incorrect Login Info Test Started " + username + " " + password);
-
-        // Open page
-        driver.get("https://practicetestautomation.com/practice-test-login/");
 
         // Type username incorrectUser into Username field
         WebElement userNameField = driver.findElement(By.id("username"));
