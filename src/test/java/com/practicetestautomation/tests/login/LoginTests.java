@@ -4,6 +4,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
@@ -11,14 +13,27 @@ import org.testng.annotations.Test;
 
 public class LoginTests {
 
-    @Test(groups = {"positive", "regression", "smoke"})
+    ChromeDriver driver;
+
+    @BeforeMethod
+    public void setUp() {
+        driver = new ChromeDriver();
+    }
+
+    @AfterMethod
+    public void tearDown() {
+        driver.quit();
+    }
+
+
+    @Parameters({"username", "password", "expectedErrorMessage"})
+    @Test(groups = {"positive", "regression"})
     // test method goes here
-    public void testLoginFunctionality() {
+    public void positiveLoginTests() {
 
         System.out.println("Positive Login Test Started ");
-        // *** REQUIREMENTS ***
+
         // Open page
-        ChromeDriver driver = new ChromeDriver();
         driver.get("https://practicetestautomation.com/practice-test-login/");
 
         // Type username student into Username field
@@ -51,14 +66,11 @@ public class LoginTests {
         WebElement logoutButton = driver.findElement(By.linkText("Log out"));
         // FOR ERROR TESTING WebElement logoutButton = driver.findElement(By.linkText("Log IN"));
         Assert.assertTrue(logoutButton.isDisplayed());
-
-        driver.quit();
-
     }
 
     @Parameters({"username", "password", "expectedErrorMessage"})
     @Test(groups = {"negative", "regression"})
-    public void negativeLoginTest(String username, String password, String expectedErrorMessage) {
+    public void negativeLoginTests(String username, String password, String expectedErrorMessage) {
         System.out.println("UDEMY ***** Incorrect Login Test Started " + username + " " + password);
         // Open page
         ChromeDriver driver = new ChromeDriver();

@@ -4,18 +4,34 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 public class DenaliTests {
 
+    ChromeDriver driver;
+
+    @BeforeMethod
+    public void setUp(){
+        driver = new ChromeDriver();
+    }
+    @AfterMethod
+    public void tearDown(){
+        driver.quit();
+    }
+
+
+
     @Parameters({"username", "password", "expectedErrorMessage"})
-    @Test(groups = {"positive", "regression", "smoke"})
+    @Test(groups = {"negative", "smoke"})
     // test method goes here
     public void negativeDenaliLoginTests(String username, String password, String expectedErrorMessage) {
+
         System.out.println("DENALI *** Incorrect Login Info Test Started " + username + " " + password);
+
         // Open page
-        ChromeDriver driver = new ChromeDriver();
         driver.get("https://practicetestautomation.com/practice-test-login/");
 
         // Type username incorrectUser into Username field
@@ -51,8 +67,6 @@ public class DenaliTests {
         //Assert.assertTrue(pageSource.contains(expectedMessage));
 
         sleepTime(1000);
-
-        driver.quit();
     }
 
     public void sleepTime(int milliseconds) {
@@ -62,7 +76,4 @@ public class DenaliTests {
             throw new RuntimeException(e);
         }
     }
-
-
-
 }
