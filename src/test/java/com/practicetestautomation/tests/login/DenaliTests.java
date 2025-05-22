@@ -13,13 +13,13 @@ public class DenaliTests {
 
     ChromeDriver driver;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp(){
         driver = new ChromeDriver();
         // Open page
         driver.get("https://practicetestautomation.com/practice-test-login/");
     }
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void tearDown(){
         driver.quit();
     }
