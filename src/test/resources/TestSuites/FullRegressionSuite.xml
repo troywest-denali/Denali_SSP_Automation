@@ -16,6 +16,7 @@
 
 
     <test name="Incorrect Username Test UDEMY">
+        <parameter name="browser" value="chrome"> </parameter>
         <parameter name="username" value="usernameUDEMY"> </parameter>
         <parameter name="password" value="Password123"> </parameter>
         <parameter name="expectedErrorMessage" value="Your username is invalid!"> </parameter>
@@ -31,6 +32,7 @@
 
 
     <test name="Incorrect Password Test UDEMY">
+        <parameter name="browser" value="chrome"> </parameter>
         <parameter name="username" value="student"> </parameter>
         <parameter name="password" value="Password123UDEMY"> </parameter>
         <parameter name="expectedErrorMessage" value="Your password is invalid!"> </parameter>
@@ -56,6 +58,7 @@
 THIS SHOULD BE FOR POSITIVE LOGIN TEST -->
 
     <test name="Incorrect Username Test *** DENALI">
+        <parameter name="browser" value="chrome"> </parameter>
         <parameter name="username" value="usernameDENALI"> </parameter>
         <parameter name="password" value="Password123"> </parameter>
         <parameter name="expectedErrorMessage" value="Your username is invalid!"> </parameter>
@@ -71,6 +74,7 @@ THIS SHOULD BE FOR POSITIVE LOGIN TEST -->
 
 
     <test name="Incorrect Password Test *** DENALI">
+        <parameter name="browser" value="chrome"> </parameter>
         <parameter name="username" value="student"> </parameter>
         <parameter name="password" value="Password123DENALI"> </parameter>
         <parameter name="expectedErrorMessage" value="Your password is invalid!"> </parameter>

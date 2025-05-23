@@ -2,6 +2,7 @@
 
 <suite name="Smoke Test Suite" verbose="1">
     <test name="Login Tests">
+        <parameter name="browser" value="safari"> </parameter>
         <parameter name="username" value="usernameSMOKETEST"> </parameter>
         <parameter name="password" value="Password123"> </parameter>
         <parameter name="expectedErrorMessage" value="Your username is invalid!"> </parameter>

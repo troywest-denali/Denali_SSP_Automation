@@ -1,24 +1,38 @@
 package com.practicetestautomation.tests.login;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.safari.SafariDriver;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Parameters;
-import org.testng.annotations.Test;
-
+import org.testng.annotations.*;
 
 
 public class LoginTests {
 
-    ChromeDriver driver;
+    WebDriver driver;
 
     @BeforeMethod(alwaysRun = true)
-    public void setUp() {
-        driver = new ChromeDriver();
-        // Open page
+    @Parameters("browser")
+    public void setUp(@Optional("chrome") String browser) throws Exception {
+        System.out.println("Running tests with browser: " + browser);
+        switch(browser.toLowerCase()){
+            case "chrome":
+                driver = new ChromeDriver();
+                break;
+            case "firefox":
+                driver = new FirefoxDriver();
+                break;
+            case "safari":
+                driver = new SafariDriver();
+                break;
+            default:
+                System.out.println("Invalid browser --> " + browser + " using the default browser instead");
+                driver = new ChromeDriver();
+                break;
+        }
         driver.get("https://practicetestautomation.com/practice-test-login/");
     }
 
