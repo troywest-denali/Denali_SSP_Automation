@@ -1,16 +1,16 @@
-May 29, 2025 2:35:46 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
+May 29, 2025 9:52:42 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
 INFO: Negative Login Test Started 
-May 29, 2025 2:35:46 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
+May 29, 2025 9:52:42 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
 INFO: Type username
-May 29, 2025 2:35:47 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
+May 29, 2025 9:52:43 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
 INFO: Type password
-May 29, 2025 2:35:48 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
+May 29, 2025 9:52:44 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
 INFO: Click Submit Button
-May 29, 2025 2:35:49 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
+May 29, 2025 9:52:45 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
 INFO: Verifying Error Message is displayed
-May 29, 2025 2:35:50 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
+May 29, 2025 9:52:46 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
 INFO: Verify expected error message on the page is displayed Your password is invalid!
-May 29, 2025 2:35:51 PM com.practicetestautomation.tests.login.LoginTests tearDown
+May 29, 2025 9:52:47 PM com.practicetestautomation.tests.login.LoginTests tearDown
 INFO: Browser is closed
-May 29, 2025 2:35:51 PM com.practicetestautomation.tests.login.LoginTests tearDown
+May 29, 2025 9:52:47 PM com.practicetestautomation.tests.login.LoginTests tearDown
 INFO: Browser is closed
