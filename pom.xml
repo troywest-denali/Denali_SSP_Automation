@@ -10,8 +10,8 @@
 
     <properties>
         <!-- Bundled Maven works with version 15 ... in Mac and Windows -->
-        <maven.compiler.source>15</maven.compiler.source>
-        <maven.compiler.target>15</maven.compiler.target>
+        <maven.compiler.source>23</maven.compiler.source>
+        <maven.compiler.target>23</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- <suiteXmlFile>FullRegressionSuite.xml</suiteXmlFile> -->
         <suiteXmlFile>DebugTestSuite.xml</suiteXmlFile>
@@ -35,8 +35,9 @@
 -->
 
                         <suiteXmlFile>src/test/resources/TestSuites/${suiteXmlFile}</suiteXmlFile>
+                        <!--
                         <suiteXmlFile>src/test/resources/TestSuites/FullRegressionSuite.xml</suiteXmlFile>
-                        <suiteXmlFile>src/test/resources/TestSuites/DebugTestSuite.xml</suiteXmlFile>
+                        <suiteXmlFile>src/test/resources/TestSuites/DebugTestSuite.xml</suiteXmlFile> -->
                         <!-- see properties above -->
                     </suiteXmlFiles>
                 </configuration>

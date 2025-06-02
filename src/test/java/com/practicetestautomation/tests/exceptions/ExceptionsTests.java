@@ -74,18 +74,17 @@ public class ExceptionsTests {
     //@Parameters({"username", "password", "expectedErrorMessage"})
     @Test(groups = {"debug"})
     public void noSuchElementExceptionTest() {
-        // *** REQUIREMENTS *** //
-        // 1. Open page (already done in @Before Method - Completed in the Before method
-        // 2. Click Add button
+        // Click Add button
         WebElement addButton = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]"));
         addButton.click();
         sleepTime(1000);
-        // 3. Verify Row 2 input field is displayed
-        WebElement rowTwo; // = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input"));         // ASSERT the visibility of hte input field in Row 2 - using precide XPath Locator
-
+        // Verify Row 2 input field is displayed
+        WebElement rowTwo;
+        // catch the exception if the element is being sought but has not yet displayed on the page
+        // then log the exception to the log file
         try {
             rowTwo = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input"));
-            //Assert.assertEquals(true, rowTwo.isDisplayed());
+            Assert.assertEquals(true, rowTwo.isDisplayed());
         } catch (NoSuchElementException e) {
             file_logger.severe(e.getMessage());
             throw new RuntimeException(e);
