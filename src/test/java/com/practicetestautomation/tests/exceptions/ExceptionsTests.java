@@ -1,6 +1,7 @@
 package com.practicetestautomation.tests.exceptions;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -23,6 +24,7 @@ public class ExceptionsTests {
     private Logger file_logger;
     private FileHandler fh;
 
+// BEFORE
     @BeforeMethod(alwaysRun = true)
     @Parameters("browser")
     public void setUp(@Optional("chrome") String browser) throws Exception {
@@ -45,6 +47,7 @@ public class ExceptionsTests {
             ie.printStackTrace();
         }
 
+
         System.out.println("Running tests with browser: " + browser);
         switch(browser.toLowerCase()){
             case "chrome":
@@ -63,14 +66,48 @@ public class ExceptionsTests {
                 driver = new ChromeDriver();
                 break;
         }
-        driver.get("https://practicetestautomation.com/practice-test-login/");
+        driver.get("https://practicetestautomation.com/practice-test-exceptions/");
+        sleepTime(2000);
     }
 
+
+    //@Parameters({"username", "password", "expectedErrorMessage"})
+    @Test(groups = {"debug"})
+    public void noSuchElementExceptionTest() {
+        // *** REQUIREMENTS *** //
+        // 1. Open page (already done in @Before Method - Completed in the Before method
+        // 2. Click Add button
+        WebElement addButton = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]"));
+        addButton.click();
+        sleepTime(1000);
+        // 3. Verify Row 2 input field is displayed
+        WebElement rowTwo; // = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input"));         // ASSERT the visibility of hte input field in Row 2 - using precide XPath Locator
+
+        try {
+            rowTwo = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input"));
+            //Assert.assertEquals(true, rowTwo.isDisplayed());
+        } catch (NoSuchElementException e) {
+            file_logger.severe(e.getMessage());
+            throw new RuntimeException(e);
+        }
+    }
+
+
+    // AFTER
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         logger.info("Browser is closed");
         file_logger.info("Browser is closed");
         fh.close();
         driver.quit();
+    }
+
+// SLEEP METHOD
+    public void sleepTime(int milliseconds) {
+        try {
+            Thread.sleep(milliseconds);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

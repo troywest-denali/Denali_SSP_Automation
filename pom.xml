@@ -14,7 +14,7 @@
         <maven.compiler.target>15</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- <suiteXmlFile>FullRegressionSuite.xml</suiteXmlFile> -->
-        <suiteXmlFile>SmokeTestSuite.xml</suiteXmlFile>
+        <suiteXmlFile>DebugTestSuite.xml</suiteXmlFile>
         <!--        <suiteXmlFile>FullRegressionSuite.xml</suiteXmlFile>     -->
     </properties>
 
@@ -36,6 +36,7 @@
 
                         <suiteXmlFile>src/test/resources/TestSuites/${suiteXmlFile}</suiteXmlFile>
                         <suiteXmlFile>src/test/resources/TestSuites/FullRegressionSuite.xml</suiteXmlFile>
+                        <suiteXmlFile>src/test/resources/TestSuites/DebugTestSuite.xml</suiteXmlFile>
                         <!-- see properties above -->
                     </suiteXmlFiles>
                 </configuration>
