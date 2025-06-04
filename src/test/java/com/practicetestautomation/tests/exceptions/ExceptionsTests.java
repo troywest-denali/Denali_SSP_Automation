@@ -11,6 +11,7 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.util.logging.FileHandler;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -66,22 +67,22 @@ public class ExceptionsTests {
                 driver = new ChromeDriver();
                 break;
         }
+        // Explicit Wait Time
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.get("https://practicetestautomation.com/practice-test-exceptions/");
-        sleepTime(2000);
     }
 
 
+// TEST ELEMENT EXCEPTIONS
     //@Parameters({"username", "password", "expectedErrorMessage"})
     @Test(groups = {"debug"})
     public void noSuchElementExceptionTest() {
         // Click Add button
         WebElement addButton = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]"));
         addButton.click();
-        sleepTime(1000);
-        // Verify Row 2 input field is displayed
         WebElement rowTwo;
         // catch the exception if the element is being sought but has not yet displayed on the page
-        // then log the exception to the log file
+        // then log the exception to the log file @Before method has a 10 second default
         try {
             rowTwo = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input"));
             Assert.assertEquals(true, rowTwo.isDisplayed());
@@ -92,7 +93,7 @@ public class ExceptionsTests {
     }
 
 
-    // AFTER
+// AFTER
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         logger.info("Browser is closed");
