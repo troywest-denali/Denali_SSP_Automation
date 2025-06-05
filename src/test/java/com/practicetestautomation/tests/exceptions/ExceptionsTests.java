@@ -7,6 +7,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.safari.SafariDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
 
@@ -67,8 +69,8 @@ public class ExceptionsTests {
                 driver = new ChromeDriver();
                 break;
         }
-        // Explicit Wait Time
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        // Implicit Wait Time
+        // driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.get("https://practicetestautomation.com/practice-test-exceptions/");
     }
 
@@ -77,19 +79,22 @@ public class ExceptionsTests {
     //@Parameters({"username", "password", "expectedErrorMessage"})
     @Test(groups = {"debug"})
     public void noSuchElementExceptionTest() {
+        // EXPLICIT WAIT
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         // Click Add button
         WebElement addButton = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]"));
         addButton.click();
-        WebElement rowTwo;
-        // catch the exception if the element is being sought but has not yet displayed on the page
-        // then log the exception to the log file @Before method has a 10 second default
-        try {
-            rowTwo = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input"));
-            Assert.assertEquals(true, rowTwo.isDisplayed());
-        } catch (NoSuchElementException e) {
-            file_logger.severe(e.getMessage());
-            throw new RuntimeException(e);
-        }
+
+        // Wait until condition is met or until the above timeout occurs - see below
+        // WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebElement rowTwo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input")));
+        file_logger.info("Looking for visibility of row 2 element");
+
+        /////
+        ///  CHECKING INTO DEV BRANCH
+        /////
+
+        Assert.assertTrue(rowTwo.isDisplayed());
     }
 
 
