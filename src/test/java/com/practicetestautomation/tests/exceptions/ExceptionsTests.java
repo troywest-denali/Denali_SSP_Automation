@@ -90,9 +90,9 @@ public class ExceptionsTests {
         WebElement rowTwo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input")));
         file_logger.info("Looking for visibility of row 2 element");
 
-        ///
+        //////
         ///  CHECKING INTO DEV BRANCH
-        ///
+        //////
 
         Assert.assertTrue(rowTwo.isDisplayed());
     }
