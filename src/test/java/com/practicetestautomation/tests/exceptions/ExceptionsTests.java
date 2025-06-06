@@ -90,11 +90,50 @@ public class ExceptionsTests {
         WebElement rowTwo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input")));
         file_logger.info("Looking for visibility of row 2 element");
 
-        /////
-        ///  CHECKING INTO DEV BRANCH
-        /////
-
         Assert.assertTrue(rowTwo.isDisplayed());
+    }
+
+    @Test(groups = {"debug"})
+    public void timeoutExceptionTest() {
+        // EXPLICIT WAIT
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(3));
+        // Click Add button
+        WebElement addButton = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]"));
+        addButton.click();
+        // Wait for 3 seconds for the second input field to be displayed
+        // Verify second input field is displayed
+        WebElement rowTwo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input")));
+        file_logger.info("Looking for visibility of row 2 element");
+    }
+
+    @Test(groups = {"debug"})
+    public void elementNotInteractableExceptionTest() {
+        // EXPLICIT WAIT
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(7));
+        // Click Add button
+        WebElement addButton = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]"));
+        addButton.click();
+        // Wait for the second row to load
+        // Verify second input field is displayed
+        WebElement rowTwo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input")));
+        file_logger.info("Looking for visibility of row 2 element");
+
+        // Type text into the second input field
+        rowTwo.sendKeys("Salad");
+
+        // Push Save button using locator By.name(“Save”) for error or by Xpath for Success
+        WebElement saveButton = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("/html/body/div/div/section/section/div/div[3]/div/button[1]")));
+        saveButton.click();
+
+        // Verify text saved, WAIT for confirmation Banner
+        WebElement savedBanner = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("confirmation")));
+        savedBanner.isDisplayed();
+        file_logger.info("Saved Banner Is Displayed");
+
+        // Verify the Banner Message for success
+        String actualMessage = savedBanner.getText();
+        String expectedMessage = "Row 2 was saved";
+        Assert.assertEquals(actualMessage, expectedMessage, "Row 2 was not saved");
     }
 
 

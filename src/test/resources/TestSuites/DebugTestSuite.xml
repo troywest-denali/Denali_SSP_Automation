@@ -13,7 +13,10 @@
         <classes>
             <class name="com.practicetestautomation.tests.exceptions.ExceptionsTests">
                 <methods>
+                    <!--
                     <include name="noSuchElementExceptionTest"></include>
+                    -->
+                    <include name="elementNotInteractableExceptionTest"></include>
                 </methods>
             </class>
         </classes>
