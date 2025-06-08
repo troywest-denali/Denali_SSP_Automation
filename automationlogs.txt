@@ -1,8 +1,4 @@
-Jun 05, 2025 5:22:57 PM com.practicetestautomation.tests.exceptions.ExceptionsTests elementNotInteractableExceptionTest
-INFO: Looking for visibility of row 2 element
-Jun 05, 2025 5:22:57 PM com.practicetestautomation.tests.exceptions.ExceptionsTests elementNotInteractableExceptionTest
-INFO: Saved Banner Is Displayed
-Jun 05, 2025 5:22:57 PM com.practicetestautomation.tests.exceptions.ExceptionsTests tearDown
+Jun 08, 2025 12:58:38 AM com.practicetestautomation.tests.exceptions.ExceptionsTests tearDown
 INFO: Browser is closed
-Jun 05, 2025 5:22:57 PM com.practicetestautomation.tests.exceptions.ExceptionsTests tearDown
+Jun 08, 2025 12:58:38 AM com.practicetestautomation.tests.exceptions.ExceptionsTests tearDown
 INFO: Browser is closed

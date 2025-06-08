@@ -117,6 +117,7 @@ public class ExceptionsTests {
         // Verify second input field is displayed
         WebElement rowTwo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input")));
         file_logger.info("Looking for visibility of row 2 element");
+        // @TODO - Update this comment since it was copied from a different tst function.
 
         // Type text into the second input field
         rowTwo.sendKeys("Salad");

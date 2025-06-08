@@ -10,12 +10,10 @@
 
     <properties>
         <!-- Bundled Maven works with version 15 ... in Mac and Windows -->
-        <maven.compiler.source>15</maven.compiler.source>
-        <maven.compiler.target>15</maven.compiler.target>
+        <maven.compiler.source>23</maven.compiler.source>
+        <maven.compiler.target>23</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <!-- <suiteXmlFile>FullRegressionSuite.xml</suiteXmlFile> -->
-        <suiteXmlFile>DebugTestSuite.xml</suiteXmlFile>
-        <!--        <suiteXmlFile>FullRegressionSuite.xml</suiteXmlFile>     -->
+        <suiteXmlFile>FullRegressionSuite.xml</suiteXmlFile>
     </properties>
 
     <build>
@@ -26,18 +24,8 @@
                 <version>3.5.3</version>
                 <configuration>
                     <suiteXmlFiles>
-
-<!--
-                        RUNNING mvn clean test first runs the smoketest from the <properties> above by passing in the variable
-                        Then after that the next line 'FullRegressionSuite.xml' runs afterward ....
-                        The key is that after we are already set up for the variable to be handled and satisfy the ${suiteXmlFile}
-                        requirement, we can then add more tests afterward...
--->
-
                         <suiteXmlFile>src/test/resources/TestSuites/${suiteXmlFile}</suiteXmlFile>
-                        <!--
-                        <suiteXmlFile>src/test/resources/TestSuites/FullRegressionSuite.xml</suiteXmlFile>
-                        <suiteXmlFile>src/test/resources/TestSuites/DebugTestSuite.xml</suiteXmlFile> -->
+                        <!-- <suiteXmlFile>src/test/resources/TestSuites/FullRegressionSuite.xml</suiteXmlFile> -->
                         <!-- see properties above -->
                     </suiteXmlFiles>
                 </configuration>
