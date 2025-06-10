@@ -27,7 +27,7 @@ public class ExceptionsTests {
     private Logger file_logger;
     private FileHandler fh;
 
-// BEFORE
+/// BEFORE //////////////////////////////////////////////////////////////////////////////////////////
     @BeforeMethod(alwaysRun = true)
     @Parameters("browser")
     public void setUp(@Optional("chrome") String browser) throws Exception {
@@ -74,11 +74,22 @@ public class ExceptionsTests {
         driver.get("https://practicetestautomation.com/practice-test-exceptions/");
     }
 
+/// AFTER /////////////////////////////////////////////////////////////////////////////////////////
+    @AfterMethod(alwaysRun = true)
+    public void tearDown() {
+        logger.info("Browser is closed");
+        file_logger.info("Browser is closed");
+        //fh.close();
+        driver.quit();
+    }
 
-// TEST ELEMENT EXCEPTIONS
+
+
+////////// TEST ELEMENT EXCEPTIONS ////////////////////////////////////////////////////////////////////
     //@Parameters({"username", "password", "expectedErrorMessage"})
     @Test(groups = {"debug"})
     public void noSuchElementExceptionTest() {
+        file_logger.info(" ********** START - noSuchElementExceptionTest **********");
         // EXPLICIT WAIT
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         // Click Add button
@@ -91,12 +102,15 @@ public class ExceptionsTests {
         file_logger.info("Looking for visibility of row 2 element");
 
         Assert.assertTrue(rowTwo.isDisplayed());
+        file_logger.info(" ********** END - noSuchElementExceptionTest **********");
+
     }
 
     @Test(groups = {"debug"})
     public void timeoutExceptionTest() {
+        file_logger.info(" ********** START - timeoutExceptionTest **********");
         // EXPLICIT WAIT
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(3));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(7));
         // Click Add button
         WebElement addButton = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]"));
         addButton.click();
@@ -104,10 +118,12 @@ public class ExceptionsTests {
         // Verify second input field is displayed
         WebElement rowTwo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input")));
         file_logger.info("Looking for visibility of row 2 element");
+        file_logger.info(" ********** END - timeoutExceptionTest **********");
     }
 
     @Test(groups = {"debug"})
     public void elementNotInteractableExceptionTest() {
+        file_logger.info(" ********** START - elementNotInteractableExceptionTest **********");
         // EXPLICIT WAIT
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(7));
         // Click Add button
@@ -116,8 +132,9 @@ public class ExceptionsTests {
         // Wait for the second row to load
         // Verify second input field is displayed
         WebElement rowTwo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input")));
-        file_logger.info("Looking for visibility of row 2 element");
-        // @TODO - Update this comment since it was copied from a different tst function.
+        file_logger.info("Looking for Save button... there are multiple on this page so a specific xPath needs to be used");
+        // @TODO - Update this comment since it was copied from a different test function.
+        // @TODO - DONE
 
         // Type text into the second input field
         rowTwo.sendKeys("Salad");
@@ -135,17 +152,38 @@ public class ExceptionsTests {
         String actualMessage = savedBanner.getText();
         String expectedMessage = "Row 2 was saved";
         Assert.assertEquals(actualMessage, expectedMessage, "Row 2 was not saved");
+
+        file_logger.info(" ********** END - elementNotInteractableExceptionTest **********");
     }
 
 
-// AFTER
-    @AfterMethod(alwaysRun = true)
-    public void tearDown() {
-        logger.info("Browser is closed");
-        file_logger.info("Browser is closed");
-        fh.close();
-        driver.quit();
+/*
+    @Test(groups = {"debug"})
+    public void invalidElementStateExceptionTest() {
+        file_logger.info(" ********** START - invalidElementStateExceptionTest **********");
+
+        // EXPLICIT WAIT
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(7));
+
+        // Clear the input field
+        WebElement rowOneInputField = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/input"));
+        rowOneInputField.clear();
+
+        // Type text into the input field
+        rowOneInputField.sendKeys("type text into input field");
+
+        // Verify text for input field has changed
+        String actualMessage = rowOneInputField.getText();
+        String expectedMessage = "type text into input field";
+        Assert.assertEquals(actualMessage, expectedMessage, "type text into input field NOT FOUND");
+
+        file_logger.info("Expected Message" + expectedMessage);
+        file_logger.info("Actual Message" + actualMessage);
+        file_logger.info(" ********** END - invalidElementStateExceptionTest **********");
     }
+*/
+
+
 
 // SLEEP METHOD
     public void sleepTime(int milliseconds) {

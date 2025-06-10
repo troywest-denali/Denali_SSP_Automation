@@ -1,4 +1,0 @@
-Jun 08, 2025 12:58:38 AM com.practicetestautomation.tests.exceptions.ExceptionsTests tearDown
-INFO: Browser is closed
-Jun 08, 2025 12:58:38 AM com.practicetestautomation.tests.exceptions.ExceptionsTests tearDown
-INFO: Browser is closed

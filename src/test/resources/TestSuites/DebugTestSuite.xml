@@ -16,7 +16,10 @@
                     <!--
                     <include name="noSuchElementExceptionTest"></include>
                     -->
+                    <include name="noSuchElementExceptionTest"></include>
+                    <include name="timeoutExceptionTest"></include>
                     <include name="elementNotInteractableExceptionTest"></include>
+                    <include name="invalidElementStateExceptionTest"></include>
                 </methods>
             </class>
         </classes>
