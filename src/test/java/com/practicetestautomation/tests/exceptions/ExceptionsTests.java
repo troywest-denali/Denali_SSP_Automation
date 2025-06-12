@@ -11,9 +11,11 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
+import org.testng.asserts.Assertion;
 
 import java.io.IOException;
 import java.time.Duration;
+import java.util.List;
 import java.util.logging.FileHandler;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -92,8 +94,9 @@ public class ExceptionsTests {
         file_logger.info(" ********** START - noSuchElementExceptionTest **********");
         // EXPLICIT WAIT
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
         // Click Add button
-        WebElement addButton = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]"));
+        WebElement addButton = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]")));
         addButton.click();
 
         // Wait until condition is met or until the above timeout occurs - see below
@@ -111,9 +114,11 @@ public class ExceptionsTests {
         file_logger.info(" ********** START - timeoutExceptionTest **********");
         // EXPLICIT WAIT
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(7));
+
         // Click Add button
-        WebElement addButton = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]"));
+        WebElement addButton = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]")));
         addButton.click();
+
         // Wait for 3 seconds for the second input field to be displayed
         // Verify second input field is displayed
         WebElement rowTwo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input")));
@@ -126,9 +131,11 @@ public class ExceptionsTests {
         file_logger.info(" ********** START - elementNotInteractableExceptionTest **********");
         // EXPLICIT WAIT
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(7));
+
         // Click Add button
-        WebElement addButton = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]"));
+        WebElement addButton = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]")));
         addButton.click();
+
         // Wait for the second row to load
         // Verify second input field is displayed
         WebElement rowTwo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input")));
@@ -157,7 +164,7 @@ public class ExceptionsTests {
     }
 
 
-/*
+
     @Test(groups = {"debug"})
     public void invalidElementStateExceptionTest() {
         file_logger.info(" ********** START - invalidElementStateExceptionTest **********");
@@ -165,23 +172,38 @@ public class ExceptionsTests {
         // EXPLICIT WAIT
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(7));
 
+        // Select the Edit Button to make the text field interactable
+        WebElement editButton = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[1]")));
+        editButton.click();
+
         // Clear the input field
-        WebElement rowOneInputField = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/input"));
+        WebElement rowOneInputField = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[1]/div/input")));
         rowOneInputField.clear();
 
         // Type text into the input field
         rowOneInputField.sendKeys("type text into input field");
 
-        // Verify text for input field has changed
-        String actualMessage = rowOneInputField.getText();
-        String expectedMessage = "type text into input field";
-        Assert.assertEquals(actualMessage, expectedMessage, "type text into input field NOT FOUND");
+        // Save input by clicking Row 1 "Save" button
+        WebElement saveButton = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[2]")));
+        saveButton.click();
 
-        file_logger.info("Expected Message" + expectedMessage);
-        file_logger.info("Actual Message" + actualMessage);
+        // Get text from input field Row 1 with getAttribute
+        String row1Text = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/input")).getAttribute("value");
+        System.out.println("Row 1 Text = " + row1Text);
+        Assert.assertEquals(row1Text, "type text into input field");
+
+
+        // getPageSource() to find string
+        if (driver.getPageSource().contains("3-second")) {
+            System.out.println("foods is present");
+        } else {
+            System.out.println("foods is not present");
+            throw new AssertionError("foods is not present");
+        }
+
         file_logger.info(" ********** END - invalidElementStateExceptionTest **********");
     }
-*/
+
 
 
 
