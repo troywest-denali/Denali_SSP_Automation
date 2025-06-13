@@ -208,7 +208,6 @@ public class ExceptionsTests {
     //@Parameters({"username", "password", "expectedErrorMessage"})
     @Test(groups = {"debug"})
     public void staleElementReferenceExceptionTest() {
-
         file_logger.info(" ********** START - staleElementReferenceExceptionTest **********");
         // EXPLICIT WAIT
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -228,7 +227,10 @@ public class ExceptionsTests {
         file_logger.info("Instruction Text AFTER hitting the Add button: " + instruction_text);
         ///  THIS SHOULD FAIL - TEXT SHOULD NOW BE STALE ///
 
-        Assert.assertFalse(instructionText.isDisplayed(), "Instructions Text Is Still Displayed");
+        // This will fail anyway because I am referring to instructionText which is stale -
+        // so whether T/F does not matter the reference disappeared after the Add Button was clicked.
+        // Assert.assertFalse(instructionText.isDisplayed(), "Instructions Text Is Still Displayed");
+        Assert.assertTrue(wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]"))),"Instructions text is still visible but should not be");
         file_logger.info(" ********** END - staleElementReferenceExceptionTest **********");
     }
 
