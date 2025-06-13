@@ -106,8 +106,8 @@ public class ExceptionsTests {
 
         Assert.assertTrue(rowTwo.isDisplayed());
         file_logger.info(" ********** END - noSuchElementExceptionTest **********");
-
     }
+
 
     @Test(groups = {"debug"})
     public void timeoutExceptionTest() {
@@ -125,6 +125,7 @@ public class ExceptionsTests {
         file_logger.info("Looking for visibility of row 2 element");
         file_logger.info(" ********** END - timeoutExceptionTest **********");
     }
+
 
     @Test(groups = {"debug"})
     public void elementNotInteractableExceptionTest() {
@@ -162,7 +163,6 @@ public class ExceptionsTests {
 
         file_logger.info(" ********** END - elementNotInteractableExceptionTest **********");
     }
-
 
 
     @Test(groups = {"debug"})
@@ -204,6 +204,33 @@ public class ExceptionsTests {
         file_logger.info(" ********** END - invalidElementStateExceptionTest **********");
     }
 
+
+    //@Parameters({"username", "password", "expectedErrorMessage"})
+    @Test(groups = {"debug"})
+    public void staleElementReferenceExceptionTest() {
+
+        file_logger.info(" ********** START - staleElementReferenceExceptionTest **********");
+        // EXPLICIT WAIT
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        // Find the instructions text element and print it to the log
+        WebElement instructionText = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/p[2]")));
+        String instruction_text = instructionText.getText();
+        file_logger.info("Instruction Text before hitting the Add button: " + instruction_text);
+
+        // Push the Add button
+        WebElement addButton = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]")));
+        addButton.click();
+        file_logger.info("Pushed the Add Button for Row 1 - Add button");
+
+        // Verify instruction text element is no longer displayed
+        // instruction_text = instructionText.getText();
+        file_logger.info("Instruction Text AFTER hitting the Add button: " + instruction_text);
+        ///  THIS SHOULD FAIL - TEXT SHOULD NOW BE STALE ///
+
+        Assert.assertFalse(instructionText.isDisplayed(), "Instructions Text Is Still Displayed");
+        file_logger.info(" ********** END - staleElementReferenceExceptionTest **********");
+    }
 
 
 
