@@ -1,6 +1,0 @@
-Jun 04, 2025 4:27:38 PM com.practicetestautomation.tests.exceptions.ExceptionsTests noSuchElementExceptionTest
-INFO: Looking for visibility of row 2 element
-Jun 04, 2025 4:27:38 PM com.practicetestautomation.tests.exceptions.ExceptionsTests tearDown
-INFO: Browser is closed
-Jun 04, 2025 4:27:38 PM com.practicetestautomation.tests.exceptions.ExceptionsTests tearDown
-INFO: Browser is closed
