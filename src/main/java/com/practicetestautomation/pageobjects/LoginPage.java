@@ -19,6 +19,7 @@ public class LoginPage {
 
     // Class Constructor
     public LoginPage(WebDriver driver) {
+        // Give the class a WebDriver instance via this constructor
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
