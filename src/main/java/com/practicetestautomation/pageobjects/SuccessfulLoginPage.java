@@ -1,6 +1,7 @@
 package com.practicetestautomation.pageobjects;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
@@ -32,12 +33,19 @@ public class SuccessfulLoginPage {
         return driver.getPageSource();
     }
 
-    // Verify the presence of hte logout button
+    // Verify the presence of the logout button
     // No assertion is made here, just a check for the element
-    // then a Boolean is returned to the caller to represent if button os shown or not
+    // then a Boolean is returned to the caller to represent if button is shown or not
     public boolean isLogoutButtonDisplayed() {
-        // the 'By' Locator is declared above [By.linkText("Log out");]
-        return driver.findElement(logoutButtonLocator).isDisplayed();
+
+        try {
+            // the 'By' Locator is declared above [By.linkText("Log out");]
+            return driver.findElement(logoutButtonLocator).isDisplayed(); // returns TRUE
+        } catch (NoSuchElementException e) {
+            //throw new RuntimeException(e);
+            return false; // returns FALSE if an exception occurs from the element not being present,
+            // we catch the exception and return false so that hte code will continue to run
+        }
     }
 
 
