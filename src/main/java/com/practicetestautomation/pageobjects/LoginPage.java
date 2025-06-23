@@ -3,14 +3,11 @@ package com.practicetestautomation.pageobjects;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
 
-public class LoginPage {
-    private WebDriver driver;
-    WebDriverWait wait;
+
+public class LoginPage extends BasePage {
+
     private By usernameInputLocator = By.id("username");
     private By passwordInputLocator = By.id("password");
     private By submitButtonLocator = By.id("submit");
@@ -19,9 +16,8 @@ public class LoginPage {
 
     // Class Constructor
     public LoginPage(WebDriver driver) {
-        // Give the class a WebDriver instance via this constructor
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        // Use the WebDriver from the super / base class by calling BasePage constructor
+        super(driver);
     }
 
     public void enterUsername(String username) {
@@ -44,7 +40,7 @@ public class LoginPage {
     }
 
     public String getErrorMessage() {
-        WebElement errorMessageElement = wait.until(ExpectedConditions.visibilityOfElementLocated(errorMessageLocator));
+        WebElement errorMessageElement = waitForElement(errorMessageLocator);
         return errorMessageElement.getText();
     }
 }
