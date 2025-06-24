@@ -27,7 +27,10 @@ public class BasePage {
     /// the Assertions will be made from the calling methods that exercise this class and its methods
     /// /////////////////////////////////////////////////////////////////////////////////////////////////
 
-
+    // Navigate to the URL passed in to this method
+    protected void visit(String url) {
+        driver.get(url);
+    }
 
     // return the landing page url after a login attempt
     public String getCurrentUrl() {
@@ -54,5 +57,3 @@ public class BasePage {
         }
     }
 }
-
-

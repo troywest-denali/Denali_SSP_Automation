@@ -1,5 +1,7 @@
 package com.practicetestautomation.tests.login;
 
+import com.practicetestautomation.pageobjects.LoginPage;
+import com.practicetestautomation.pageobjects.SuccessfulLoginPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -63,7 +65,6 @@ public class LoginTests {
                 driver = new ChromeDriver();
                 break;
         }
-        driver.get("https://practicetestautomation.com/practice-test-login/");
     }
 
     @AfterMethod(alwaysRun = true)
@@ -83,48 +84,23 @@ public class LoginTests {
         logger.info("Positive Login Test Started ");
         file_logger.info("Positive Login Test Started ");
 
-        // Type username student into Username field
-        WebElement usernameInput = driver.findElement(By.id("username"));
-        logger.info("Type username");
-        file_logger.info("Type username");
-        usernameInput.sendKeys("student");
-                // FOR ERROR TESTING usernameInput.sendKeys("student12");
+        // LoginPage Class Instantiate an Instance of...
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.visit(); // Calls base page
+        SuccessfulLoginPage successfulLoginPage = loginPage.executeLogin("student", "Password123");
+        successfulLoginPage.load();
 
-        // Type password Password123 into Password field
-        WebElement passwordInput = driver.findElement(By.id("password"));
-        logger.info("Type password");
-        file_logger.info("Type password");
-        passwordInput.sendKeys("Password123");
-
-        // Push Submit button
-        WebElement submitButton = driver.findElement(By.id("submit"));
-        sleepTime(1000);
-        logger.info("Click Submit Button");
-        file_logger.info("Click Submit Button");
-        submitButton.click();
         sleepTime(1000);
 
         // Verify new page URL contains practicetestautomation.com/logged-in-successfully/
-        // URL: https://practicetestautomation.com/logged-in-successfully/
-        logger.info("Verify landing page URL");
         file_logger.info("Verify landing page URL");
-        String expectedURL = "https://practicetestautomation.com/logged-in-successfully/";
-        String actualURL = driver.getCurrentUrl();
-        Assert.assertEquals(actualURL, expectedURL);
-
+        Assert.assertEquals(successfulLoginPage.getCurrentUrl(), "https://practicetestautomation.com/logged-in-successfully/");
         // Verify new page contains expected text ('Congratulations' or 'successfully logged in')
-        logger.info("Verify presence of successful login message");
         file_logger.info("Verify presence of successful login message");
-        String expectedMessage = "Congratulations student. You successfully logged in!";
-        String pageSource = driver.getPageSource();
-        Assert.assertTrue(pageSource.contains(expectedMessage));
-
+        Assert.assertTrue(successfulLoginPage.getPageSource().contains("Congratulations student. You successfully logged in!" ));
         // Verify button Log out is displayed on the new page
-        logger.info("Verify presence of Logout Button");
         file_logger.info("Verify presence of Logout Button");
-        WebElement logoutButton = driver.findElement(By.linkText("Log out"));
-        // FOR ERROR TESTING WebElement logoutButton = driver.findElement(By.linkText("Log IN"));
-        Assert.assertTrue(logoutButton.isDisplayed());
+        Assert.assertTrue(successfulLoginPage.isLogoutButtonDisplayed());
     }
 
 
@@ -176,11 +152,58 @@ public class LoginTests {
     }
 
 
+
     public void sleepTime(int milliseconds) {
         try {
             Thread.sleep(milliseconds);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+    }
+
+
+
+
+    @Parameters({"username", "password", "expectedErrorMessage"})
+    @Test(groups = {"negative", "regression"})
+    public void BACKUPnegativeLoginTests(String username, String password, String expectedErrorMessage) {
+
+        logger.info("Negative Login Test Started ");
+        // System.out.println("UDEMY ***** Incorrect Login Test Started " + username + " " + password);
+
+        // Type username incorrectUser into Username field
+        WebElement userNameField = driver.findElement(By.id("username"));
+        //userNameField.sendKeys("student_incorrect_name");
+        //False Positive Tests Check
+        logger.info("Type username");
+        userNameField.sendKeys(username);
+        sleepTime(1000);
+
+        // Type password Password123 into Password field
+        WebElement passwordField = driver.findElement(By.id("password"));
+        logger.info("Type password");
+        passwordField.sendKeys(password);
+        sleepTime(1000);
+
+        // Push Submit button
+        WebElement loginButton = driver.findElement(By.id("submit"));
+        logger.info("Click Submit Button");
+        loginButton.click();
+        sleepTime(1000);
+
+        // Verify error message is displayed
+        WebElement errorMessage = driver.findElement(By.id("error"));
+        logger.info("Verifying Error Message is displayed");
+        System.out.println("The actual error message on the page is: " + errorMessage.getText());
+        errorMessage.isDisplayed();
+        sleepTime(1000);
+
+        // Verify error message text is Your username is invalid!
+        logger.info("Verify expected error message on the page is displayed " + expectedErrorMessage);
+        String expectedMessage = "Your username is invalid!";
+        String actualMessage = errorMessage.getText();
+        Assert.assertEquals(actualMessage, expectedErrorMessage);
+
+        sleepTime(1000);
     }
 }

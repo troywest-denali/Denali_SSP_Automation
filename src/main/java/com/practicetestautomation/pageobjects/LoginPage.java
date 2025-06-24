@@ -8,16 +8,20 @@ import org.openqa.selenium.WebElement;
 
 public class LoginPage extends BasePage {
 
+    // Locators for page elements
     private By usernameInputLocator = By.id("username");
     private By passwordInputLocator = By.id("password");
     private By submitButtonLocator = By.id("submit");
     private By errorMessageLocator = By.id("error");
 
-
     // Class Constructor
     public LoginPage(WebDriver driver) {
         // Use the WebDriver from the super / base class by calling BasePage constructor
         super(driver);
+    }
+
+    public void visit() {
+        super.visit("https://practicetestautomation.com/practice-test-login/");
     }
 
     public void enterUsername(String username) {

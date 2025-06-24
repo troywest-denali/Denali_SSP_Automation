@@ -17,13 +17,16 @@ public class SuccessfulLoginPage extends BasePage {
         super(driver);
     }
 
-
-
     // Verify the presence of the logout button
     // No assertion is made here, just a check for the element
     // then a Boolean is returned to the caller to represent if button is shown or not
     public boolean isLogoutButtonDisplayed() {
         return isDisplayed(logoutButtonLocator);
+    }
+
+    public void load() {
+        //driver.findElement(logoutButtonLocator).click();
+        waitForElement(logoutButtonLocator);
     }
 }
 
