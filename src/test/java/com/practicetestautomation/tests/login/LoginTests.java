@@ -83,7 +83,6 @@ public class LoginTests {
 
         logger.info("Positive Login Test Started ");
         file_logger.info("Positive Login Test Started ");
-
         // LoginPage Class Instantiate an Instance of...
         LoginPage loginPage = new LoginPage(driver);
         loginPage.visit(); // Calls base page
@@ -108,47 +107,16 @@ public class LoginTests {
     @Test(groups = {"negative", "regression"})
     public void negativeLoginTests(String username, String password, String expectedErrorMessage) {
 
-        logger.info("Negative Login Test Started ");
-        // System.out.println("UDEMY ***** Incorrect Login Test Started " + username + " " + password);
-
-        // Type username incorrectUser into Username field
-        WebElement userNameField = driver.findElement(By.id("username"));
-        //userNameField.sendKeys("student_incorrect_name");
-        //False Positive Tests Check
-        logger.info("Type username");
-        userNameField.sendKeys(username);
-        sleepTime(1000);
-
-        // Type password Password123 into Password field
-        WebElement passwordField = driver.findElement(By.id("password"));
-        logger.info("Type password");
-        passwordField.sendKeys(password);
-        sleepTime(1000);
-
-        // Push Submit button
-        WebElement loginButton = driver.findElement(By.id("submit"));
-        logger.info("Click Submit Button");
-        loginButton.click();
-        sleepTime(1000);
-
-        // Verify error message is displayed
-        WebElement errorMessage = driver.findElement(By.id("error"));
-        logger.info("Verifying Error Message is displayed");
-        System.out.println("The actual error message on the page is: " + errorMessage.getText());
-        errorMessage.isDisplayed();
-        sleepTime(1000);
-
-        // Verify error message text is Your username is invalid!
-        logger.info("Verify expected error message on the page is displayed " + expectedErrorMessage);
-        String expectedMessage = "Your username is invalid!";
-        String actualMessage = errorMessage.getText();
-        Assert.assertEquals(actualMessage, expectedErrorMessage);
-
-        //String pageSource = driver.getPageSource();
-        //String actualMessage = driver.findElement(By.id("message")).getText();
-        //Assert.assertTrue(pageSource.contains(expectedMessage));
+        logger.info("Positive Login Test Started ");
+        file_logger.info("Positive Login Test Started ");
+        // LoginPage Class Instantiate an Instance of...
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.visit(); // Calls base page
+        loginPage.executeLogin(username, password);
 
         sleepTime(1000);
+        //String em = loginPage.getErrorMessage();
+        Assert.assertEquals(loginPage.getErrorMessage(), expectedErrorMessage);
     }
 
 

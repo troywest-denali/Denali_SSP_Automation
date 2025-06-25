@@ -1,8 +1,8 @@
-Jun 24, 2025 12:31:51 PM com.practicetestautomation.tests.exceptions.ExceptionsTests invalidElementStateExceptionTest
-INFO:  ********** START - invalidElementStateExceptionTest **********
-Jun 24, 2025 12:31:52 PM com.practicetestautomation.tests.exceptions.ExceptionsTests invalidElementStateExceptionTest
-INFO:  ********** END - invalidElementStateExceptionTest **********
-Jun 24, 2025 12:31:52 PM com.practicetestautomation.tests.exceptions.ExceptionsTests tearDown
+Jun 25, 2025 2:53:13 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
+INFO: Positive Login Test Started 
+Jun 25, 2025 2:53:13 PM com.practicetestautomation.tests.login.LoginTests negativeLoginTests
+INFO: Positive Login Test Started 
+Jun 25, 2025 2:53:15 PM com.practicetestautomation.tests.login.LoginTests tearDown
 INFO: Browser is closed
-Jun 24, 2025 12:31:52 PM com.practicetestautomation.tests.exceptions.ExceptionsTests tearDown
+Jun 25, 2025 2:53:15 PM com.practicetestautomation.tests.login.LoginTests tearDown
 INFO: Browser is closed
