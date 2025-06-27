@@ -9,6 +9,7 @@ import java.time.Duration;
 
 public class SuccessfulLoginPage extends BasePage {
 
+    // SETUP Needed Locators
     private By logoutButtonLocator =  By.linkText("Log out");
 
     // Class Constructor

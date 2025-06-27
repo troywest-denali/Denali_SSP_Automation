@@ -1,5 +1,6 @@
 package com.practicetestautomation.tests.exceptions;
 
+import com.practicetestautomation.pageobjects.ExceptionsPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
@@ -71,9 +72,6 @@ public class ExceptionsTests {
                 driver = new ChromeDriver();
                 break;
         }
-        // Implicit Wait Time
-        // driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-        driver.get("https://practicetestautomation.com/practice-test-exceptions/");
     }
 
 /// AFTER /////////////////////////////////////////////////////////////////////////////////////////
@@ -92,19 +90,12 @@ public class ExceptionsTests {
     @Test(groups = {"debug"})
     public void noSuchElementExceptionTest() {
         file_logger.info(" ********** START - noSuchElementExceptionTest **********");
-        // EXPLICIT WAIT
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        // Click Add button
-        WebElement addButton = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[1]/div/button[3]")));
-        addButton.click();
+        ExceptionsPage exceptionsPage = new ExceptionsPage(driver);
+        exceptionsPage.visit();
+        exceptionsPage.pushAddButton();
+        Assert.assertTrue(exceptionsPage.isRow2Displayed(), "Row 2 input field is not displayed");
 
-        // Wait until condition is met or until the above timeout occurs - see below
-        // WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        WebElement rowTwo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("/html/body/div/div/section/section/div/div[3]/div/input")));
-        file_logger.info("Looking for visibility of row 2 element");
-
-        Assert.assertTrue(rowTwo.isDisplayed());
         file_logger.info(" ********** END - noSuchElementExceptionTest **********");
     }
 
@@ -191,7 +182,6 @@ public class ExceptionsTests {
         String row1Text = driver.findElement(By.xpath("/html/body/div/div/section/section/div/div[1]/div/input")).getAttribute("value");
         System.out.println("Row 1 Text = " + row1Text);
         Assert.assertEquals(row1Text, "type text into input field");
-
 
         // getPageSource() to find string
         if (driver.getPageSource().contains("3-second")) {

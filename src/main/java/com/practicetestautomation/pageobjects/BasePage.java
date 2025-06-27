@@ -1,9 +1,6 @@
 package com.practicetestautomation.pageobjects;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
@@ -54,6 +51,16 @@ public class BasePage {
             return driver.findElement(locator).isDisplayed(); // returns TRUE
         } catch (NoSuchElementException e) {
             return false; // prevents exception from being thrown and program halting, returns FALSE instead
+        }
+    }
+
+    protected boolean waitForIsDisplayed(By locator) {
+        try {
+            waitForElement(locator);
+            return true;
+        }
+        catch (TimeoutException e) {
+            return false;
         }
     }
 }

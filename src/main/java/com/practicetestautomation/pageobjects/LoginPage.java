@@ -8,7 +8,7 @@ import org.openqa.selenium.WebElement;
 
 public class LoginPage extends BasePage {
 
-    // Locators for page elements
+    // SETUP Needed Locators
     private By usernameInputLocator = By.id("username");
     private By passwordInputLocator = By.id("password");
     private By submitButtonLocator = By.id("submit");
@@ -20,6 +20,7 @@ public class LoginPage extends BasePage {
         super(driver);
     }
 
+    // Calls Base Class visit method and passes the URL
     public void visit() {
         super.visit("https://practicetestautomation.com/practice-test-login/");
     }
