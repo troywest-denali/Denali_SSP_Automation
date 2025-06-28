@@ -1,8 +1,0 @@
-Jun 26, 2025 5:19:46 PM com.practicetestautomation.tests.exceptions.ExceptionsTests noSuchElementExceptionTest
-INFO:  ********** START - noSuchElementExceptionTest **********
-Jun 26, 2025 5:19:53 PM com.practicetestautomation.tests.exceptions.ExceptionsTests noSuchElementExceptionTest
-INFO:  ********** END - noSuchElementExceptionTest **********
-Jun 26, 2025 5:19:53 PM com.practicetestautomation.tests.exceptions.ExceptionsTests tearDown
-INFO: Browser is closed
-Jun 26, 2025 5:19:53 PM com.practicetestautomation.tests.exceptions.ExceptionsTests tearDown
-INFO: Browser is closed
