@@ -27,6 +27,8 @@ public class BasePage {
     // Navigate to the URL passed in to this method
     protected void visit(String url) {
         driver.get(url);
+        // Maximize window so that all element can be interacted with
+        driver.manage().window().maximize();
     }
 
     // return the landing page url after a login attempt

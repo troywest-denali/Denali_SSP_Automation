@@ -1,16 +1,16 @@
-Jul 07, 2025 8:01:42 PM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
+Jul 09, 2025 3:24:06 AM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
 INFO: Positive Outlook Login Test Started 
-Jul 07, 2025 8:01:42 PM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
+Jul 09, 2025 3:24:06 AM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
 INFO: Positive Outlook Login Test Started 
-Jul 07, 2025 8:01:55 PM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
+Jul 09, 2025 3:24:24 AM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
 INFO: Verify landing page URL
-Jul 07, 2025 8:01:55 PM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
+Jul 09, 2025 3:24:24 AM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
 INFO: Verify landing page URL
-Jul 07, 2025 8:01:55 PM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
+Jul 09, 2025 3:24:24 AM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
 INFO: Landing Page Expected: https://outlook.live.com/mail/0/
-Jul 07, 2025 8:01:55 PM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
+Jul 09, 2025 3:24:24 AM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
 INFO: Landing Page Actual: https://outlook.live.com/mail/0/
-Jul 07, 2025 8:01:55 PM com.practicetestautomation.tests.BaseTest tearDown
+Jul 09, 2025 3:24:24 AM com.practicetestautomation.tests.BaseTest tearDown
 INFO: Browser is closed
-Jul 07, 2025 8:01:55 PM com.practicetestautomation.tests.BaseTest tearDown
+Jul 09, 2025 3:24:24 AM com.practicetestautomation.tests.BaseTest tearDown
 INFO: Browser is closed
