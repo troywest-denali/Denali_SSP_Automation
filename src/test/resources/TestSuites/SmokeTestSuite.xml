@@ -14,7 +14,12 @@
         </groups>
 
         <classes>
-            <class name="com.testautomation.tests.login.LoginTests"/>
+            <class name="com.testautomation.tests.login.LoginTests">
+                <methods>
+                    <include name="positiveLoginTests"> </include>
+                    <include name="negativeLoginTests"> </include>
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>
