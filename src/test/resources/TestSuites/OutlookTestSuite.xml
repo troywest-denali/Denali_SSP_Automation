@@ -5,7 +5,7 @@
 
     <test name="Positive Login Tests OUTLOOK">
         <parameter name="username" value="cymruclan@outlook.com"> </parameter>
-        <parameter name="password" value="********"> </parameter>
+        <parameter name="password" value="57yA!Qqj"> </parameter>
         <classes>
             <class name="com.practicetestautomation.tests.login.LoginTestsOutlook">
                 <methods>
