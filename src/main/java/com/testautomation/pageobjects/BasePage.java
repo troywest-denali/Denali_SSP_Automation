@@ -1,4 +1,4 @@
-package com.practicetestautomation.pageobjects;
+package com.testautomation.pageobjects;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;

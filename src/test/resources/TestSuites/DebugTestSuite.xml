@@ -11,7 +11,7 @@
         </groups>
 
         <classes>
-            <class name="com.practicetestautomation.tests.exceptions.ExceptionsTests">
+            <class name="com.testautomation.tests.exceptions.ExceptionsTests">
                 <methods>
                     <!--
                     <include name="noSuchElementExceptionTest"></include>

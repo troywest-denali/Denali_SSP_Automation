@@ -14,7 +14,7 @@
         </groups>
 
         <classes>
-            <class name="com.practicetestautomation.tests.login.LoginTests"/>
+            <class name="com.testautomation.tests.login.LoginTests"/>
         </classes>
     </test>
 </suite>

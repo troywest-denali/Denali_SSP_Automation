@@ -1,7 +1,7 @@
-package com.practicetestautomation.tests.login;
+package com.testautomation.tests.login;
 
-import com.practicetestautomation.pageobjects.OutlookLoginPage;
-import com.practicetestautomation.tests.BaseTest;
+import com.testautomation.pageobjects.OutlookLoginPage;
+import com.testautomation.tests.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;

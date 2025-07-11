@@ -1,6 +1,6 @@
-package com.practicetestautomation.tests;
+package com.testautomation.tests;
 
-import com.practicetestautomation.tests.exceptions.ExceptionsTests;
+import com.testautomation.tests.exceptions.ExceptionsTests;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;

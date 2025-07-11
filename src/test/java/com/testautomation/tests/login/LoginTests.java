@@ -1,8 +1,8 @@
-package com.practicetestautomation.tests.login;
+package com.testautomation.tests.login;
 
-import com.practicetestautomation.pageobjects.LoginPage;
-import com.practicetestautomation.pageobjects.SuccessfulLoginPage;
-import com.practicetestautomation.tests.BaseTest;
+import com.testautomation.pageobjects.LoginPage;
+import com.testautomation.pageobjects.SuccessfulLoginPage;
+import com.testautomation.tests.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.*;
 

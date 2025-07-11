@@ -6,7 +6,7 @@
 
     <test name="Positive Login Tests UDEMY">
         <classes>
-            <class name="com.practicetestautomation.tests.login.LoginTests">
+            <class name="com.testautomation.tests.login.LoginTests">
                 <methods>
                     <include name="positiveLoginTests"> </include>
                 </methods>
@@ -16,10 +16,10 @@
 
 
     <test name="Positive Login Tests OUTLOOK">
-        <parameter name="username" value="USER@outlook.com"> </parameter>
-        <parameter name="password" value="********"> </parameter>
+        <parameter name="username" value="cymruclan@outlook.com"> </parameter>
+        <parameter name="password" value="57yA!Qqj"> </parameter>
         <classes>
-            <class name="com.practicetestautomation.tests.login.LoginTestsOutlook">
+            <class name="com.testautomation.tests.login.LoginTestsOutlook">
                 <methods>
                     <include name="positiveLoginTestsOutlook"> </include>
                 </methods>
@@ -40,7 +40,7 @@
         <parameter name="expectedErrorMessage" value="Your username is invalid!"> </parameter>
 
         <classes>
-            <class name="com.practicetestautomation.tests.login.LoginTests">
+            <class name="com.testautomation.tests.login.LoginTests">
                 <methods>
                     <include name="negativeLoginTests"> </include>
                 </methods>
@@ -55,7 +55,7 @@
         <parameter name="password" value="Password123UDEMY"> </parameter>
         <parameter name="expectedErrorMessage" value="Your password is invalid!"> </parameter>
         <classes>
-            <class name="com.practicetestautomation.tests.login.LoginTests">
+            <class name="com.testautomation.tests.login.LoginTests">
                 <methods>
                     <include name="negativeLoginTests"> </include>
                 </methods>
@@ -66,7 +66,7 @@
     <test name="Exceptions tests">
         <parameter name="browser" value="chrome"> </parameter>
         <classes>
-            <class name="com.practicetestautomation.tests.exceptions.ExceptionsTests"> </class>
+            <class name="com.testautomation.tests.exceptions.ExceptionsTests"> </class>
         </classes>
     </test>
 </suite>

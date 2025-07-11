@@ -1,16 +1,45 @@
-Jul 09, 2025 3:24:06 AM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
-INFO: Positive Outlook Login Test Started 
-Jul 09, 2025 3:24:06 AM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
-INFO: Positive Outlook Login Test Started 
-Jul 09, 2025 3:24:24 AM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
-INFO: Verify landing page URL
-Jul 09, 2025 3:24:24 AM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
-INFO: Verify landing page URL
-Jul 09, 2025 3:24:24 AM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
-INFO: Landing Page Expected: https://outlook.live.com/mail/0/
-Jul 09, 2025 3:24:24 AM com.practicetestautomation.tests.login.LoginTestsOutlook positiveLoginTestsOutlook
-INFO: Landing Page Actual: https://outlook.live.com/mail/0/
-Jul 09, 2025 3:24:24 AM com.practicetestautomation.tests.BaseTest tearDown
+Jul 10, 2025 7:29:07 PM com.testautomation.tests.exceptions.ExceptionsTests noSuchElementExceptionTest
+INFO:  ********** START - noSuchElementExceptionTest **********
+Jul 10, 2025 7:29:14 PM com.testautomation.tests.exceptions.ExceptionsTests noSuchElementExceptionTest
+INFO:  ********** END - noSuchElementExceptionTest ********** 
+
+Jul 10, 2025 7:29:14 PM com.testautomation.tests.BaseTest tearDown
 INFO: Browser is closed
-Jul 09, 2025 3:24:24 AM com.practicetestautomation.tests.BaseTest tearDown
+Jul 10, 2025 7:29:14 PM com.testautomation.tests.BaseTest tearDown
+INFO: Browser is closed
+Jul 10, 2025 7:29:15 PM com.testautomation.tests.exceptions.ExceptionsTests timeoutExceptionTest
+INFO:  ********** START - timeoutExceptionTest **********
+Jul 10, 2025 7:29:22 PM com.testautomation.tests.exceptions.ExceptionsTests timeoutExceptionTest
+INFO:  ********** END - timeoutExceptionTest ********** 
+
+Jul 10, 2025 7:29:22 PM com.testautomation.tests.BaseTest tearDown
+INFO: Browser is closed
+Jul 10, 2025 7:29:22 PM com.testautomation.tests.BaseTest tearDown
+INFO: Browser is closed
+Jul 10, 2025 7:29:23 PM com.testautomation.tests.exceptions.ExceptionsTests elementNotInteractableExceptionTest
+INFO:  ********** START - elementNotInteractableExceptionTest **********
+Jul 10, 2025 7:29:31 PM com.testautomation.tests.exceptions.ExceptionsTests elementNotInteractableExceptionTest
+INFO:  ********** END - elementNotInteractableExceptionTest ********** 
+
+Jul 10, 2025 7:29:31 PM com.testautomation.tests.BaseTest tearDown
+INFO: Browser is closed
+Jul 10, 2025 7:29:31 PM com.testautomation.tests.BaseTest tearDown
+INFO: Browser is closed
+Jul 10, 2025 7:29:32 PM com.testautomation.tests.exceptions.ExceptionsTests invalidElementStateExceptionTest
+INFO:  ********** START - invalidElementStateExceptionTest **********
+Jul 10, 2025 7:29:34 PM com.testautomation.tests.exceptions.ExceptionsTests invalidElementStateExceptionTest
+INFO:  ********** END - invalidElementStateExceptionTest ********** 
+
+Jul 10, 2025 7:29:34 PM com.testautomation.tests.BaseTest tearDown
+INFO: Browser is closed
+Jul 10, 2025 7:29:34 PM com.testautomation.tests.BaseTest tearDown
+INFO: Browser is closed
+Jul 10, 2025 7:29:36 PM com.testautomation.tests.exceptions.ExceptionsTests staleElementReferenceExceptionTest
+INFO:  ********** START - staleElementReferenceExceptionTest **********
+Jul 10, 2025 7:29:37 PM com.testautomation.tests.exceptions.ExceptionsTests staleElementReferenceExceptionTest
+INFO:  ********** END - staleElementReferenceExceptionTest ********** 
+
+Jul 10, 2025 7:29:37 PM com.testautomation.tests.BaseTest tearDown
+INFO: Browser is closed
+Jul 10, 2025 7:29:37 PM com.testautomation.tests.BaseTest tearDown
 INFO: Browser is closed

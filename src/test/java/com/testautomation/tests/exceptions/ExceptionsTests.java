@@ -1,7 +1,7 @@
-package com.practicetestautomation.tests.exceptions;
+package com.testautomation.tests.exceptions;
 
-import com.practicetestautomation.pageobjects.ExceptionsPage;
-import com.practicetestautomation.tests.BaseTest;
+import com.testautomation.pageobjects.ExceptionsPage;
+import com.testautomation.tests.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.*;
 

@@ -1,4 +1,4 @@
-package com.practicetestautomation.pageobjects;
+package com.testautomation.pageobjects;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
