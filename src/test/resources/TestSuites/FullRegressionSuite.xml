@@ -5,6 +5,9 @@
 
 
     <test name="Positive Login Tests UDEMY">
+        <parameter name="browser" value="chrome"> </parameter>
+        <parameter name="username" value="student"> </parameter>
+        <parameter name="password" value="Password123"> </parameter>
         <classes>
             <class name="com.testautomation.tests.login.LoginTests">
                 <methods>
@@ -48,7 +51,6 @@
         </classes>
     </test>
 
-
     <test name="Incorrect Password Test UDEMY">
         <parameter name="browser" value="chrome"> </parameter>
         <parameter name="username" value="student"> </parameter>
@@ -63,10 +65,21 @@
         </classes>
     </test>
 
+
+
+
     <test name="Exceptions tests">
         <parameter name="browser" value="chrome"> </parameter>
         <classes>
-            <class name="com.testautomation.tests.exceptions.ExceptionsTests"> </class>
+            <class name="com.testautomation.tests.exceptions.ExceptionsTests">
+                <methods>
+                    <include name="noSuchElementExceptionTest"> </include>
+                    <include name="timeoutExceptionTest"> </include>
+                    <include name="elementNotInteractableExceptionTest"> </include>
+                    <include name="invalidElementStateExceptionTest"> </include>
+                    <include name="staleElementReferenceExceptionTest"> </include>
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>
