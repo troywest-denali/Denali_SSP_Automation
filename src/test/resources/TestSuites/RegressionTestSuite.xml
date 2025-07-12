@@ -8,6 +8,14 @@
         <parameter name="browser" value="chrome"> </parameter>
         <parameter name="username" value="student"> </parameter>
         <parameter name="password" value="Password123"> </parameter>
+
+        <groups>
+            <run>
+                <include name="regression"> </include>
+                <include name="positive"> </include>
+            </run>
+        </groups>
+
         <classes>
             <class name="com.testautomation.tests.login.LoginTests">
                 <methods>
@@ -21,6 +29,14 @@
     <test name="Positive Login Tests OUTLOOK">
         <parameter name="username" value="cymruclan@outlook.com"> </parameter>
         <parameter name="password" value="57yA!Qqj"> </parameter>
+
+        <groups>
+            <run>
+                <include name="regression"> </include>
+                <include name="positive"> </include>
+            </run>
+        </groups>
+
         <classes>
             <class name="com.testautomation.tests.login.LoginTestsOutlook">
                 <methods>
@@ -42,6 +58,13 @@
         <parameter name="password" value="Password123"> </parameter>
         <parameter name="expectedErrorMessage" value="Your username is invalid!"> </parameter>
 
+        <groups>
+            <run>
+                <include name="regression"> </include>
+                <include name="negative"> </include>
+            </run>
+        </groups>
+
         <classes>
             <class name="com.testautomation.tests.login.LoginTests">
                 <methods>
@@ -56,6 +79,14 @@
         <parameter name="username" value="student"> </parameter>
         <parameter name="password" value="Password123UDEMY"> </parameter>
         <parameter name="expectedErrorMessage" value="Your password is invalid!"> </parameter>
+
+        <groups>
+            <run>
+                <include name="regression"> </include>
+                <include name="negative"> </include>
+            </run>
+        </groups>
+
         <classes>
             <class name="com.testautomation.tests.login.LoginTests">
                 <methods>
@@ -70,6 +101,14 @@
 
     <test name="Exceptions tests">
         <parameter name="browser" value="chrome"> </parameter>
+
+        <groups>
+            <run>
+                <include name="regression"> </include>
+                <include name="debug"> </include>
+            </run>
+        </groups>
+
         <classes>
             <class name="com.testautomation.tests.exceptions.ExceptionsTests">
                 <methods>
