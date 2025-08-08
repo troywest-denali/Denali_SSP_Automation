@@ -10,10 +10,27 @@
 
     <properties>
         <!-- Bundled Maven works with version 15 ... in Mac and Windows -->
-        <maven.compiler.source>24</maven.compiler.source>
-        <maven.compiler.target>24</maven.compiler.target>
+        <maven.compiler.source>23</maven.compiler.source>
+        <maven.compiler.target>23</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <suiteXmlFile>RegressionTestSuite.xml</suiteXmlFile>
+
+<!-- **********************************************************
+***** when running "mvn clean test", THIS is the line (below vvv) that decides which tests are run
+
+To run the individual tests, either run the bash script, or
+use the syntax at the command line
+
+#!/bin/zsh
+
+cd ~/IdeaProjects/SeleniumAutomation
+
+mvn clean test -DsuiteXmlFile=OutlookTestSuite.xml
+mvn test -DsuiteXmlFile=DebugTestSuite.xml
+mvn test -DsuiteXmlFile=SmokeTestSuite.xml
+mvn test -DsuiteXmlFile=FullRegressionSuite.xml
+
+*************************************************************** -->
+        <suiteXmlFile>SmokeTestSuite.xml</suiteXmlFile>
     </properties>
 
     <build>
