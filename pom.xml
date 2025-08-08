@@ -28,7 +28,7 @@ cd ~/IdeaProjects/SeleniumAutomation
 mvn clean test -DsuiteXmlFile=OutlookTestSuite.xml
 mvn test -DsuiteXmlFile=DebugTestSuite.xml
 mvn test -DsuiteXmlFile=SmokeTestSuite.xml
-mvn test -DsuiteXmlFile=FullRegressionSuite.xml
+mvn test -DsuiteXmlFile=RegressionTestSuite.xml
 **********
 *************************************************************** -->
         <suiteXmlFile>SmokeTestSuite.xml</suiteXmlFile>
